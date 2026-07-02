@@ -1,0 +1,26 @@
+# Virtual environment
+.venv/
+venv/
+ENV/
+env/
+
+# Python caches
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints
+*/.ipynb_checkpoints/*
+
+# Local environment variables and secrets
+.env
+.env.local
+
+# Operating System files
+.DS_Store
+Thumbs.db
+
+# Vector store databases (local DB files)
+chroma_db/
+faiss_index/

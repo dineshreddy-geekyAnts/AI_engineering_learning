@@ -1,0 +1,20 @@
+# Core Jupyter & Development Utilities
+jupyter>=1.0.0
+ipywidgets>=8.0.0
+python-dotenv>=1.0.0
+pydantic>=2.0.0
+pandas>=2.0.0
+numpy>=1.24.0
+matplotlib>=3.7.0
+
+# LangChain Packages
+langchain>=0.2.0
+langchain-community>=0.2.0
+langchain-core>=0.2.0
+langchain-openai>=0.1.0
+langchain-chroma>=0.1.0
+
+# Support Libraries for LangChain Examples
+faiss-cpu>=1.7.4
+pypdf>=4.0.0
+tiktoken>=0.7.0
