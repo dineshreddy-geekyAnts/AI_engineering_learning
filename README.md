@@ -34,8 +34,17 @@ AI-Engineering-Course/
 │       │   └── Day-04-Memory.ipynb (Hands-on)
 │       ├── Day-05/
 │       │   └── Day-05-Retrieval.ipynb (Hands-on / RAG)
-│       └── Day-06/
-│           └── Day-06-Intermediate-LangChain.ipynb (Hands-on / Agents)
+│       ├── Day-06/
+│       │   └── Day-06-Intermediate-LangChain.ipynb (Hands-on / Agents)
+│       ├── Day-07/
+│       │   ├── Day-07-Advanced-RAG.ipynb (Hands-on / Advanced RAG)
+│       │   └── Teacher_Guide.md (Lecture prep & teaching script)
+│       ├── Day-08/
+│       │   ├── Day-08-LangGraph.ipynb (Hands-on / Stateful Agents)
+│       │   └── Teacher_Guide.md (Lecture prep & teaching script)
+│       └── Day-09/
+│           ├── Day-09-Evaluation-and-Ops.ipynb (Hands-on / LLMOps)
+│           └── Teacher_Guide.md (Lecture prep & teaching script)
 ```
 
 ---
@@ -116,3 +125,7 @@ If you use Visual Studio Code:
 *   **LangChain Expression Language (LCEL):** Build clean, parallelizable, streaming-enabled, and type-safe model pipelines.
 *   **RAG Architecture:** Build document loader, splitting, embedding, and vector store pipelines for custom data.
 *   **Functional Agents:** Bind tools to chat models, manage state, format outputs, and handle errors.
+*   **Advanced Retrieval & Compression:** Implement multi-query translation, reranking, contextual document compression, and structured semantic routing.
+*   **Stateful Agent Graphs:** Build looping, cyclic state machines using LangGraph, including human-in-the-loop validation checkpoints and multi-agent supervisory networks.
+*   **Telemetry & Production Evals:** Configure LangSmith tracing, custom run tags, offline evaluation datasets, LLM-as-a-judge scorers, and input/output schema-correction guardrail chains.
+

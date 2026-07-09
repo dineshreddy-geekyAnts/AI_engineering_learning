@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enterprise RAG Learning Hub</title>
+    <!-- Google Fonts: Outfit for headers, Inter for UI/chat -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar: Document Ingestion and DB State -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fa-solid fa-brain-circuit glow-icon"></i>
+                    <span>RAG Sandbox</span>
+                </div>
+                <div class="badge">PROD GRADE</div>
+            </div>
+
+            <!-- Ingest Section -->
+            <section class="ingest-section glass-panel">
+                <h3><i class="fa-solid fa-file-arrow-up"></i> Ingest Document</h3>
+                <p class="section-desc">Upload files to chunk, generate embeddings, and index into ChromaDB.</p>
+                
+                <form id="upload-form" class="upload-zone">
+                    <input type="file" id="file-input" accept=".txt,.md,.pdf" hidden>
+                    <label for="file-input" class="upload-label" id="drop-area">
+                        <i class="fa-solid fa-cloud-arrow-up upload-icon"></i>
+                        <span class="upload-text-main">Choose a file or drag it here</span>
+                        <span class="upload-text-sub">Supports PDF, TXT, MD (Max 10MB)</span>
+                    </label>
+                    <div id="file-selected" class="file-selected-status hidden">
+                        <i class="fa-solid fa-file-invoice"></i>
+                        <span id="selected-filename">filename.pdf</span>
+                        <button type="button" id="clear-file" class="btn-icon"><i class="fa-solid fa-xmark"></i></button>
+                    </div>
+                    <button type="submit" id="submit-btn" class="btn btn-primary btn-block" disabled>
+                        <i class="fa-solid fa-wand-magic-sparkles"></i> Process & Index
+                    </button>
+                </form>
+                <div id="ingest-status" class="status-msg hidden"></div>
+            </section>
+
+            <!-- Library / Indexed Files -->
+            <section class="library-section glass-panel flex-grow">
+                <div class="section-header-row">
+                    <h3><i class="fa-solid fa-database"></i> Vector Database</h3>
+                    <button id="refresh-docs" class="btn-icon-refresh" title="Refresh DB Documents">
+                        <i class="fa-solid fa-arrows-rotate"></i>
+                    </button>
+                </div>
+                <p class="section-desc">Documents currently parsed and active in ChromaDB.</p>
+                <div class="document-list-container">
+                    <ul id="document-list" class="document-list">
+                        <!-- Loaded dynamically -->
+                        <div class="empty-state">
+                            <i class="fa-solid fa-folder-open"></i>
+                            <p>No documents indexed yet. Upload one to get started!</p>
+                        </div>
+                    </ul>
+                </div>
+            </section>
+        </aside>
+
+        <!-- Main Workspace Area -->
+        <main class="main-content">
+            <!-- RAG Pipeline Dynamic Visualizer -->
+            <header class="pipeline-header glass-panel">
+                <div class="pipeline-title">
+                    <h2>RAG Execution Pipeline</h2>
+                    <span class="pipeline-desc">Real-time trace of the data orchestration flow</span>
+                </div>
+                
+                <div class="pipeline-flow">
+                    <div class="flow-step" id="step-query">
+                        <div class="step-num">1</div>
+                        <div class="step-label">Query Input</div>
+                        <i class="fa-solid fa-keyboard step-icon"></i>
+                    </div>
+                    <div class="flow-connector"><i class="fa-solid fa-chevron-right"></i></div>
+                    <div class="flow-step" id="step-embed">
+                        <div class="step-num">2</div>
+                        <div class="step-label">Embed Query</div>
+                        <i class="fa-solid fa-fingerprint step-icon"></i>
+                    </div>
+                    <div class="flow-connector"><i class="fa-solid fa-chevron-right"></i></div>
+                    <div class="flow-step" id="step-retrieve">
+                        <div class="step-num">3</div>
+                        <div class="step-label">Vector Search</div>
+                        <i class="fa-solid fa-magnifying-glass-chart step-icon"></i>
+                    </div>
+                    <div class="flow-connector"><i class="fa-solid fa-chevron-right"></i></div>
+                    <div class="flow-step" id="step-prompt">
+                        <div class="step-num">4</div>
+                        <div class="step-label">Context Inject</div>
+                        <i class="fa-solid fa-puzzle-piece step-icon"></i>
+                    </div>
+                    <div class="flow-connector"><i class="fa-solid fa-chevron-right"></i></div>
+                    <div class="flow-step" id="step-llm">
+                        <div class="step-num">5</div>
+                        <div class="step-label">LLM Synthesis</div>
+                        <i class="fa-solid fa-robot step-icon"></i>
+                    </div>
+                </div>
+
+                <!-- Explanation Drawer -->
+                <div class="pipeline-explanation" id="pipeline-explanation">
+                    <i class="fa-solid fa-circle-info info-icon"></i>
+                    <span class="explanation-text" id="explanation-text">
+                        The pipeline is idle. Ingest documents and type a message below to watch how Retrieval-Augmented Generation bridges the gap between static documents and LLM reasoning in real-time.
+                    </span>
+                </div>
+            </header>
+
+            <!-- Chat Interface Workspace -->
+            <section class="chat-workspace glass-panel">
+                <div class="chat-header">
+                    <div class="chat-agent-info">
+                        <div class="agent-avatar"><i class="fa-solid fa-robot"></i></div>
+                        <div>
+                            <h4>RAG Conversational Agent</h4>
+                            <div class="agent-status-indicator">
+                                <span class="pulse-dot"></span>
+                                <span class="status-txt" id="api-status">Connecting to backend...</span>
+                            </div>
+                        </div>
+                    </div>
+                    <button id="clear-chat" class="btn btn-secondary btn-sm">
+                        <i class="fa-solid fa-trash-can"></i> Clear Chat
+                    </button>
+                </div>
+
+                <!-- Chat Messages Scroll Area -->
+                <div class="chat-messages-container" id="chat-messages">
+                    <!-- Intro Message -->
+                    <div class="message system-msg">
+                        <div class="message-avatar"><i class="fa-solid fa-circle-nodes"></i></div>
+                        <div class="message-content">
+                            <p><strong>Welcome to the RAG Learning Playground!</strong></p>
+                            <p>This application showcases a production-level RAG pipeline. Here is how to use it:</p>
+                            <ul>
+                                <li><strong>Step 1:</strong> Ingest a text, markdown, or PDF file using the sidebar.</li>
+                                <li><strong>Step 2:</strong> Type a question about the document in the input box below.</li>
+                                <li><strong>Step 3:</strong> Watch the pipeline diagram light up as search retrieval is performed.</li>
+                                <li><strong>Step 4:</strong> Click the "Show Citations" dropdown in the agent's response to audit the exact chunks and similarity scores retrieved from ChromaDB.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Query Form -->
+                <form id="chat-form" class="chat-input-area">
+                    <input type="text" id="query-input" placeholder="Ask a question about your ingested documents..." autocomplete="off" required>
+                    <button type="submit" id="send-btn" class="btn btn-primary btn-round">
+                        <i class="fa-solid fa-paper-plane"></i>
+                    </button>
+                </form>
+            </section>
+        </main>
+    </div>
+    
+    <script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+--- WHAT IS RETRIEVAL-AUGMENTED GENERATION (RAG)? ---
+Retrieval-Augmented Generation (RAG) is a pattern that combines the reasoning capabilities of large language models with the accurate, up-to-date information of external vector storage. RAG bridges the gap between general training and specialized workspace data.
+
+--- HOW VECTOR EMBEDDINGS REPRESENT KNOWLEDGE ---
+An embedding is a numerical vector representing the semantic meaning of a block of text. For instance, Google's "text-embedding-004" model converts text inputs into arrays of 768 floating-point numbers. Similarity is measured by comparing the angles of these arrays in high-dimensional space. Cosine similarity score ranges from -1.0 to 1.0 (or normalized from 0.0 to 1.0), where 1.0 represents a perfect conceptual match.
+
+--- CHUNKING & TEXT SPLITTERS ---
+To feed documents to an LLM, they must first be split.
+Recursive splitting uses character sequences like paragraph breaks and line breaks to divide documents.
+Chunk size specifies the maximum characters in a chunk, while overlap retains details across splits.
+Recommended settings:
+- Chunk Size: 500 to 800 characters
+- Chunk Overlap: 100 to 200 characters
+
+--- PERSISTENT VECTOR STORAGE WITH CHROMADB ---
+ChromaDB is a lightweight vector database. It runs locally as an embedded client, persisting index files to disk. ChromaDB is optimized for storing document chunk metadata alongside the embedding vectors. It enables rapid Approximate Nearest Neighbor (ANN) vector lookups.
+
+--- LLM RESPONSE SYNTHESIS ---
+Once ChromaDB retrieves relevant chunks, they are injected into a prompt template.
+The prompt contains strict instructions forcing the model (e.g. Gemini 1.5 Flash) to ground its responses exclusively in the retrieved facts.
+Setting temperature to 0.0 prevents creative extrapolation or hallucinations.
+Citations allow users to audit which specific source chunks were referenced in the final output.
