@@ -1,0 +1,41 @@
+{
+  "SaaS": {
+    "gross_margin": "75% - 85%",
+    "cac_payback_months": "12 - 18 months",
+    "churn_rate_annual": "5% - 10%",
+    "magic_number": "> 1.0",
+    "ltv_to_cac": "3x - 5x",
+    "key_growth_driver": "Net Revenue Retention (NRR) > 110%"
+  },
+  "E-commerce": {
+    "gross_margin": "30% - 50%",
+    "customer_acquisition_cost": "$20 - $50",
+    "conversion_rate": "2% - 3%",
+    "average_order_value": "$50 - $150",
+    "cart_abandonment_rate": "65% - 75%",
+    "key_growth_driver": "Repeat Customer Rate > 25%"
+  },
+  "FinTech": {
+    "gross_margin": "60% - 70%",
+    "cac_payback_months": "18 - 24 months",
+    "customer_acquisition_cost": "$100 - $300",
+    "regulatory_compliance_cost": "High",
+    "churn_rate_annual": "10% - 15%",
+    "key_growth_driver": "Transaction volume & Active accounts expansion"
+  },
+  "Automotive": {
+    "gross_margin": "10% - 20%",
+    "capital_expenditure": "Very High",
+    "inventory_turnover": "6 - 9 times/year",
+    "dealership_model": "Indirect sales (traditional) vs. Direct-to-Consumer (EVs)",
+    "key_growth_driver": "Battery cost reduction & autonomous driving software monetization"
+  },
+  "Healthcare": {
+    "gross_margin": "50% - 70%",
+    "cac_payback_months": "24+ months",
+    "sales_cycle_length": "6 - 12 months",
+    "regulatory_compliance_cost": "Extreme (HIPAA, FDA, etc.)",
+    "churn_rate_annual": "2% - 5% (Low due to high switching costs)",
+    "key_growth_driver": "Enterprise clinical validation & patient retention"
+  }
+}
